@@ -48,6 +48,8 @@ secrets {
 
 dependencies {
     implementation(project(":core:domain"))
+    implementation(project(":core:database"))
+    implementation(project(":core:network"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -58,6 +60,10 @@ dependencies {
     // moshi/okhttp
     ksp(libs.moshi.kotlin.codegen)
     implementation(libs.bundles.network)
+    // room
+    implementation(libs.room.runtime)
+    // paging
+    implementation(libs.paging.runtime)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
