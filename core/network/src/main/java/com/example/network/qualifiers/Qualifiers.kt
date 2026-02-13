@@ -1,4 +1,4 @@
-package com.example.data.qualifiers
+package com.example.network.qualifiers
 
 import javax.inject.Qualifier
 
