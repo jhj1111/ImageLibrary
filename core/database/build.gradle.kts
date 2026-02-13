@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
+
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -40,6 +42,12 @@ kotlin {
 dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:designsystem"))
+
+    // hilt
+    ksp(libs.hilt.compiler)
+    implementation(libs.hilt.android)
+    // paging3
+    implementation(libs.bundles.paging)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

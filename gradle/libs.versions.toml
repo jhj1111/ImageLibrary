@@ -32,6 +32,10 @@ converterMoshi = "3.0.0"
 okhttp = "5.3.2"
 # retrofit
 retrofit = "3.0.0"
+# room
+room = "2.8.4"
+# paging3
+paging = "3.4.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -74,6 +78,13 @@ okhttp-logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-i
 # retrofit
 retrofit-core = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
 retrofit-converter-kotlinx-serialization = { group = "com.jakewharton.retrofit", name = "retrofit2-kotlinx-serialization-converter", version.ref = "kotlinxSerializationConverter" }
+# room&paging3
+room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+room-paging = { group = "androidx.room", name = "room-paging", version.ref = "room" }
+paging-runtime = { group = "androidx.paging", name = "paging-runtime", version.ref = "paging" }
+paging-compose = { group = "androidx.paging", name = "paging-compose", version.ref = "paging" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -92,3 +103,4 @@ hilt = { id = "com.google.dagger.hilt.android", version.ref = "hiltVersion" }
 compose = [ "androidx-activity-compose", "androidx-compose-runtime", "androidx-compose-ui", "androidx-compose-ui-graphics", "androidx-compose-material3"]
 navigation = ["androidx-navigation-compose", "androidx-navigation-fragment-ktx", "androidx-navigation-ui-ktx"]
 network = ["moshi-adapters", "converter-moshi", "moshi-kotlin", "okhttp-urlconnection", "okhttp-core", "okhttp-logging-interceptor"]
+paging = ["room-runtime", "room-compiler", "room-ktx", "room-paging", "paging-runtime", "paging-compose"]
