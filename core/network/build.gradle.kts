@@ -1,6 +1,9 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.secrets.gradle.plugin)
+
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -25,22 +28,40 @@ android {
             )
         }
     }
+
+    buildFeatures {
+//        compose = true
+        buildConfig = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
-//    buildFeatures {
-//        compose = true
-//    }
+
 }
 
 kotlin {
     jvmToolchain(21)
 }
 
+secrets {
+    propertiesFileName = "secret.properties"
+}
+
 dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:designsystem"))
+
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.material)
+    // hilt
+    ksp(libs.hilt.compiler)
+    implementation(libs.hilt.android)
+    // moshi/okhttp
+    ksp(libs.moshi.kotlin.codegen)
+    implementation(libs.bundles.network)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
