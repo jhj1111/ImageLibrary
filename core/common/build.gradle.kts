@@ -5,7 +5,8 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
-extensions.configure<LibraryExtension> {
+//extensions.configure<LibraryExtension> {
+android {
     namespace = "com.example.common"
     compileSdk {
         version = release(36)
