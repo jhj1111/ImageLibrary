@@ -4,11 +4,15 @@ import androidx.paging.ExperimentalPagingApi
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import androidx.paging.map
 import com.example.data.paging.UnsplashRemoteMediator
 import com.example.database.AppDatabase
-import com.example.database.entity.ImageEntity
+import com.example.database.mapper.toDomainModel
+import com.example.domain.repsitory.ImageRepository
+import com.example.model.ImageModel
 import com.example.network.api.UnsplashPhotoAPI
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class ImageRepositoryImpl @Inject constructor(
@@ -17,7 +21,7 @@ class ImageRepositoryImpl @Inject constructor(
 ) : ImageRepository {
 
     @OptIn(ExperimentalPagingApi::class)
-    override fun getImages(): Flow<PagingData<ImageEntity>> {
+    override fun getImages(): Flow<PagingData<ImageModel>> {
         return Pager(
             config = PagingConfig(
                 pageSize = 20,
@@ -33,10 +37,13 @@ class ImageRepositoryImpl @Inject constructor(
                 database.imageDao().getPagingSource()
             }
         ).flow
+            .map { PagingData ->
+                PagingData.map { it.toDomainModel() }
+            }
     }
 
     @OptIn(ExperimentalPagingApi::class)
-    override fun searchImages(query: String): Flow<PagingData<ImageEntity>> {
+    override fun searchImages(query: String): Flow<PagingData<ImageModel>> {
         // *참고*: 검색 결과는 별도의 테이블에 저장하거나, 메모리 캐시만 사용하는 전략을 쓸 수도 있습니다.
         // 포트폴리오의 단순화를 위해 메인 테이블을 공유하되, 검색 시에는 기존 데이터를 지우고 다시 채우는 방식을 사용합니다.
         // (실무에서는 SearchQueryEntity 등을 따로 둡니다)
@@ -53,5 +60,8 @@ class ImageRepositoryImpl @Inject constructor(
                 database.imageDao().getPagingSource()
             }
         ).flow
+            .map { PagingData ->
+                PagingData.map { it.toDomainModel() }
+            }
     }
 }

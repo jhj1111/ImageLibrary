@@ -1,6 +1,6 @@
 package com.example.data.di
 
-import com.example.data.repository.ImageRepository
+import com.example.domain.repsitory.ImageRepository
 import com.example.data.repository.ImageRepositoryImpl
 import dagger.Binds
 import dagger.Module
