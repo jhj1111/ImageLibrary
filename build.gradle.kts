@@ -8,4 +8,11 @@ plugins {
     alias(libs.plugins.android.test) apply false
     alias(libs.plugins.secrets.gradle.plugin) apply false
     alias(libs.plugins.ksp) apply false
+    alias(libs.plugins.hilt) apply false
+}
+
+subprojects {
+    configurations.configureEach {
+        exclude(group = "com.intellij", module = "annotations")
+    }
 }
