@@ -21,7 +21,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "ImageLibrary"
 include(":app")
-include(":core:domain")
 include(":core:data")
 include(":benchmark")
 include(":feature:bookmark")
@@ -31,3 +30,5 @@ include(":feature:home")
 include(":core:database")
 include(":core:network")
 include(":core:model")
+include(":core:common")
+include(":core:domain")
