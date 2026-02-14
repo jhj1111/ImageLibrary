@@ -46,6 +46,10 @@ dependencies {
     // hilt
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.android)
+
+    // room
+    ksp(libs.room.compiler)
+
     // paging3
     implementation(libs.bundles.paging)
 
