@@ -1,4 +1,4 @@
-package com.example.gallary
+package com.example.bookmark
 
 import org.junit.Test
 

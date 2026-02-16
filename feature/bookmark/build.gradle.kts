@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.auth"
+    namespace = "com.example.bookmark"
     compileSdk {
         version = release(36)
     }

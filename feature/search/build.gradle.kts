@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.gallary"
+    namespace = "com.example.search"
     compileSdk {
         version = release(36)
     }
