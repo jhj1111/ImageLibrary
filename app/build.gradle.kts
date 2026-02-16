@@ -63,6 +63,13 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.bundles.compose)
     implementation(libs.androidx.compose.ui.tooling.preview)
+    // material3
+    implementation(libs.androidx.compose.material.icons.extended)
+    // navigation
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.compose.material3.adaptive.navigation3)
+    implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
+    implementation(libs.androidx.lifecycle.viewModel.navigation3)
     // hilt
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.core)

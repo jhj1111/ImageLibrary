@@ -53,6 +53,8 @@ dependencies {
     implementation(libs.bundles.compose)
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.ui.tooling.preview)
+    // navigation
+    implementation(libs.androidx.navigation3.runtime)
     // hilt
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.android)

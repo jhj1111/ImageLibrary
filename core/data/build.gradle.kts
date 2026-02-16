@@ -56,6 +56,8 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
+    // tracing
+    implementation(libs.androidx.tracing.ktx)
     // hilt
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.android)

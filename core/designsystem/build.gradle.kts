@@ -47,7 +47,11 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.material3)
+    // material3
+    // api(libs.androidx.compose.material3.adaptive)
     implementation(libs.androidx.compose.material.icons.extended)
+    // navigation
+    implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
