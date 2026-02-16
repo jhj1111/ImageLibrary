@@ -12,7 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.designsystem.theme.ImageLibraryTheme
+import com.example.designsystem.theme.ILTheme
 import com.example.designsystem.theme.elevationNone
 
 /**
@@ -41,7 +41,7 @@ fun ILNavigationBarPreview() {
     val items = listOf("Home", "Search", "Bookmarks")
     val icons = listOf(Icons.Outlined.Home, Icons.Outlined.Search, Icons.Outlined.Bookmarks)
 
-    ImageLibraryTheme {
+    ILTheme {
         ILNavigationBar {
             items.forEachIndexed { index, item ->
                 NavigationBarItem(

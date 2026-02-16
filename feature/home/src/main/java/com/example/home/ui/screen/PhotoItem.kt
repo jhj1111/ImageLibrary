@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import com.example.designsystem.theme.ImageLibraryTheme
+import com.example.designsystem.theme.ILTheme
 import com.example.model.ImageModel
 
 // -----------------------------------------------------------------------------
@@ -65,7 +65,7 @@ fun PhotoItem(
 @Preview(showBackground = true)
 @Composable
 fun PhotoItemPreview() {
-    ImageLibraryTheme {
+    ILTheme {
         PhotoItem(
             image = ImageModel.SAMPLE,
             onClick = {}

@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.designsystem.R
-import com.example.designsystem.theme.ImageLibraryTheme
+import com.example.designsystem.theme.ILTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,7 +33,7 @@ fun ILTopAppbar(
 @Preview
 @Composable
 fun ILTopAppbarPreview() {
-    ImageLibraryTheme {
+    ILTheme {
         ILTopAppbar()
     }
 }

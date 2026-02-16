@@ -6,7 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import com.example.data.utils.NetworkMonitor
-import com.example.designsystem.theme.ImageLibraryTheme
+import com.example.designsystem.theme.ILTheme
 import com.example.home.ui.HomeViewModel
 import com.example.imagelibrary.ui.ILApp
 import com.example.imagelibrary.ui.rememberILAppState
@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
                 networkMonitor = networkMonitor,
             )
 
-            ImageLibraryTheme {
+            ILTheme {
                 ILApp(
                     appState = appState,
                 )
