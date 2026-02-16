@@ -8,8 +8,8 @@ import androidx.activity.viewModels
 import com.example.data.utils.NetworkMonitor
 import com.example.designsystem.theme.ImageLibraryTheme
 import com.example.home.ui.HomeViewModel
-import com.example.home.ui.screen.HomeRoute
-import com.example.home.ui.screen.HomeScreen
+import com.example.imagelibrary.ui.ILApp
+import com.example.imagelibrary.ui.rememberILAppState
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -23,11 +23,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val appState = rememberILAppState(
+                networkMonitor = networkMonitor,
+            )
+
             ImageLibraryTheme {
-                HomeRoute(
-                    viewModel = homeViewModel,
-                    onNavigateToDetail = { imageId -> },
-                    onNavigateToSearch = { }
+                ILApp(
+                    appState = appState,
                 )
             }
         }

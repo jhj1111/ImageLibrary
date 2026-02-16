@@ -2,13 +2,7 @@ package com.example.home.ui.screen
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -27,7 +21,7 @@ import com.example.model.ImageModel
 // 1. Entry Point (Route)
 // -----------------------------------------------------------------------------
 @Composable
-fun HomeRoute(
+fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
     onNavigateToDetail: (String) -> Unit,
     onNavigateToSearch: () -> Unit
@@ -57,48 +51,31 @@ fun HomeRoute(
 // -----------------------------------------------------------------------------
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(
+internal fun HomeScreen(
     pagedImages: LazyPagingItems<ImageModel>,
     onImageClick: (String) -> Unit,
     onSearchClick: () -> Unit
 ) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("ImageLibrary Trend") },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = MaterialTheme.colorScheme.onSurface
-                ),
-                actions = {
-                    // 검색 버튼 예시 (아이콘 리소스 필요)
-                    // IconButton(onClick = onSearchClick) { Icon(...) }
-                }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+    ) {
+        // 초기 로딩 중일 때 표시할 화면
+        if (pagedImages.loadState.refresh is LoadState.Loading) {
+            LoadingScreen()
+        } else {
+            PhotoGrid(
+                pagedImages = pagedImages,
+                onImageClick = onImageClick
             )
         }
-    ) { paddingValues ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-        ) {
-            // 초기 로딩 중일 때 표시할 화면
-            if (pagedImages.loadState.refresh is LoadState.Loading) {
-                LoadingScreen()
-            } else {
-                PhotoGrid(
-                    pagedImages = pagedImages,
-                    onImageClick = onImageClick
-                )
-            }
 
-            // 초기 로딩 에러 발생 시 표시할 화면
-            if (pagedImages.loadState.refresh is LoadState.Error) {
-                ErrorScreen(
-                    message = "Failed to load trends.",
-                    onRetry = { pagedImages.retry() }
-                )
-            }
+        // 초기 로딩 에러 발생 시 표시할 화면
+        if (pagedImages.loadState.refresh is LoadState.Error) {
+            ErrorScreen(
+                message = "Failed to load trends.",
+                onRetry = { pagedImages.retry() }
+            )
         }
     }
 }
