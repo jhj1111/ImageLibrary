@@ -1,4 +1,4 @@
-package com.example.home.ui.screen
+package com.example.ui.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,12 +15,16 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
 import com.example.designsystem.component.ErrorFooter
+import com.example.designsystem.component.PhotoItemPlaceholder
+import com.example.designsystem.theme.adaptiveSizeMedium
+import com.example.designsystem.theme.iconSizeSmall
+import com.example.designsystem.theme.paddingLarge
+import com.example.designsystem.theme.paddingMedium
 import com.example.model.ImageModel
 
 // -----------------------------------------------------------------------------
@@ -34,12 +38,12 @@ fun PhotoGrid(
     val listState = rememberLazyStaggeredGridState()
 
     LazyVerticalStaggeredGrid(
-        columns = StaggeredGridCells.Adaptive(150.dp), // 반응형 컬럼
+        columns = StaggeredGridCells.Adaptive(adaptiveSizeMedium), // 반응형 컬럼
         state = listState,
-        contentPadding = PaddingValues(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalItemSpacing = 12.dp,
-        modifier = Modifier.Companion.fillMaxSize()
+        contentPadding = PaddingValues(paddingLarge),
+        horizontalArrangement = Arrangement.spacedBy(paddingMedium),
+        verticalItemSpacing = paddingMedium,
+        modifier = Modifier.fillMaxSize()
     ) {
         // Paging Items
         items(
@@ -65,10 +69,10 @@ fun PhotoGrid(
                 Box(
                     modifier = Modifier.Companion
                         .fillMaxWidth()
-                        .padding(16.dp),
-                    contentAlignment = Alignment.Companion.Center
+                        .padding(paddingLarge),
+                    contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(modifier = Modifier.Companion.size(24.dp))
+                    CircularProgressIndicator(modifier = Modifier.size(iconSizeSmall))
                 }
             } else if (pagedImages.loadState.append is LoadState.Error) {
                 ErrorFooter(onRetry = { pagedImages.retry() })

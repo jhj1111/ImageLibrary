@@ -16,6 +16,7 @@ import com.example.home.model.HomeIntent
 import com.example.home.model.HomeSideEffect
 import com.example.home.ui.HomeViewModel
 import com.example.model.ImageModel
+import com.example.ui.component.PhotoGrid
 
 // -----------------------------------------------------------------------------
 // 1. Entry Point (Route)
