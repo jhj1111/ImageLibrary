@@ -1,0 +1,82 @@
+package com.example.designsystem.component
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
+import coil3.compose.AsyncImagePainter
+import coil3.compose.rememberAsyncImagePainter
+import com.example.designsystem.R
+import com.example.designsystem.config.SAMPLE_PLACEHOLDER_URL
+import com.example.designsystem.theme.ColorUnspecified
+import com.example.designsystem.theme.ILTheme
+import com.example.designsystem.theme.LocalTintTheme
+
+@Composable
+fun DynamicAsyncImage(
+    modifier: Modifier = Modifier,
+    imageUrl: String,
+    contentDescription: String?,
+    aspectRatio: Float = 1f,
+    placeholder: Painter = painterResource(R.drawable.placeholder),
+) {
+    val iconTint = LocalTintTheme.current.iconTint
+    var isLoading by remember { mutableStateOf(true) }
+    var isError by remember { mutableStateOf(false) }
+    var isEmpty by remember { mutableStateOf(false) }
+    val imageLoaer = rememberAsyncImagePainter(
+        model = imageUrl,
+        onState = { state ->
+            isLoading = state is AsyncImagePainter.State.Loading
+            isEmpty = state is AsyncImagePainter.State.Empty
+            isError = state is AsyncImagePainter.State.Error
+        },
+    )
+    val isLocalInspection = LocalInspectionMode.current
+    Box(
+        modifier = modifier,
+        contentAlignment = Alignment.Center,
+    ) {
+        if (isLoading && !isLocalInspection) {
+            // Display a progress bar while loading
+            LoadingScreen()
+        }
+
+        Image(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(aspectRatio.takeIf { it > 0 } ?: 1f),
+            painter = if (isError.not() && !isLocalInspection) imageLoaer else placeholder,
+            contentDescription = contentDescription,
+            contentScale = ContentScale.Crop,
+            colorFilter = if (iconTint != ColorUnspecified) ColorFilter.tint(iconTint) else null,
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun DynamicAsyncImagePreview(
+    modifier: Modifier = Modifier,
+) {
+    ILTheme {
+        DynamicAsyncImage(
+            imageUrl = SAMPLE_PLACEHOLDER_URL,
+            contentDescription = null,
+            modifier = modifier,
+        )
+    }
+}
