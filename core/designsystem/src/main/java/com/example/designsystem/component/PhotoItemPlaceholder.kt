@@ -1,4 +1,4 @@
-package com.example.home.ui.screen
+package com.example.designsystem.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

@@ -57,14 +57,11 @@ fun PhotoGrid(
                     image = image,
                     onClick = { onImageClick(image.id) }
                 )
-            } else {
-                // Placeholder (데이터가 아직 null일 때)
-                PhotoItemPlaceholder()
             }
         }
 
         // Footer Loading / Error (무한 스크롤 하단)
-        item(span = StaggeredGridItemSpan.Companion.FullLine) {
+        item(span = StaggeredGridItemSpan.FullLine) {
             if (pagedImages.loadState.append is LoadState.Loading) {
                 Box(
                     modifier = Modifier.Companion
