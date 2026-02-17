@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_search_api_title">search</string>
+    <string name="feature_search_recent_searches">최근 검색어</string>
+    <string name="feature_search_placeholder_message">검색어 입력…</string>
 </resources>
