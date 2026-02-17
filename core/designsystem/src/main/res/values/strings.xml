@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="header_title">ImageLibrary Trend</string>
+    <string name="search_empty_result_message">\"%1$s\"에 대한 결과가 없습니다.</string>
+    <string name="empty_result_message">결과가 없습니다.</string>
 </resources>
