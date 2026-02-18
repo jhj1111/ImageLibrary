@@ -3,6 +3,7 @@ package com.example.database.di
 import android.content.Context
 import androidx.room.Room
 import com.example.database.AppDatabase
+import com.example.database.dao.BookmarkDao
 import com.example.database.dao.ImageDao
 import com.example.database.dao.RemoteKeysDao
 import dagger.Module
@@ -33,4 +34,7 @@ object DatabaseModule {
 
     @Provides
     fun provideRemoteKeysDao(database: AppDatabase): RemoteKeysDao = database.remoteKeysDao()
+
+    @Provides
+    fun provideBookmarkDao(database: AppDatabase): BookmarkDao = database.bookmarkDao()
 }
