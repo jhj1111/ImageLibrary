@@ -99,7 +99,7 @@ internal fun ILApp(
                 item(
                     selected = navKey == currentNavKey.lastOrNull(),
                     onClick = {
-                        currentNavKey.add(navKey)
+                        currentNavKey.takeIf { it.lastOrNull() != navKey }?.add(navKey)
                     },
                     unselectedIcon = {
                         Icon(
