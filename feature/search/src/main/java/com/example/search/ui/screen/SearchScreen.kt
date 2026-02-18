@@ -97,7 +97,7 @@ internal fun SearchScreen(
                 )
             } else if (query.isNotEmpty() && pagedImages.itemCount == 0) {
                 // 검색 결과 없음 표시
-                EmptyResultScreen(query)
+                EmptyResultScreen(query = query)
             }
         }
 

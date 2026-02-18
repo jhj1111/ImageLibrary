@@ -7,24 +7,35 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.designsystem.R
 import com.example.designsystem.theme.ILTheme
 
 @Composable
-fun EmptyResultScreen(query: String?) {
-    val message =
-        if (query.isNullOrBlank()) stringResource(R.string.empty_result_message)
-        else stringResource(R.string.search_empty_result_message, query)
+fun EmptyResultScreen(
+    modifier: Modifier = Modifier,
+    query: String? = null,
+    customMessage: String? = null,
+    style: TextStyle = MaterialTheme.typography.bodyLarge,
+    color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+) {
+    val message = when {
+        query.isNullOrBlank() && customMessage != null -> customMessage
+        query.isNullOrBlank() -> stringResource(R.string.empty_result_message)
+        else -> stringResource(R.string.search_empty_result_message, query)
+    }
 
     Box(
-        modifier = Modifier.Companion.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = message,
-            style = MaterialTheme.typography.bodyLarge,
+            style = style,
+            color = color,
         )
     }
 }
@@ -33,7 +44,7 @@ fun EmptyResultScreen(query: String?) {
 @Composable
 fun EmptyResultScreenPreview() {
     ILTheme {
-        EmptyResultScreen("query")
+        EmptyResultScreen(query = "query")
     }
 }
 
@@ -41,6 +52,18 @@ fun EmptyResultScreenPreview() {
 @Composable
 fun EmptyResultScreenPreviewNoResult() {
     ILTheme {
-        EmptyResultScreen(null)
+        EmptyResultScreen()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun EmptyResultScreenPreviewCustom() {
+    ILTheme {
+        EmptyResultScreen(
+            customMessage = "ddd",
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.primary
+        )
     }
 }

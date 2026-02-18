@@ -8,6 +8,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.ImageSearch
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Tag
 
@@ -22,4 +23,5 @@ object ILIcons {
 
     val Close = Icons.Rounded.Close
     val Tag = Icons.Rounded.Tag
+    val Info = Icons.Rounded.Info
 }
