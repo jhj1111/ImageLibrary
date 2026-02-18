@@ -33,7 +33,9 @@ import com.example.model.ImageModel
 @Composable
 fun PhotoGrid(
     pagedImages: LazyPagingItems<ImageModel>,
-    onImageClick: (String) -> Unit
+    onImageClick: (String) -> Unit,
+    onBookmarkClick: ((ImageModel, Boolean) -> Unit)? = null,
+    bookmarkChecked: Boolean = false,
 ) {
     val listState = rememberLazyStaggeredGridState()
 
@@ -55,7 +57,9 @@ fun PhotoGrid(
             if (image != null) {
                 PhotoItem(
                     image = image,
-                    onClick = { onImageClick(image.id) }
+                    onClick = { onImageClick(image.id) },
+                    onBookmarkClick = { onBookmarkClick?.invoke(image, it) },
+                    bookmarkChecked = bookmarkChecked,
                 )
             }
         }
