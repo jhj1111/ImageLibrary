@@ -36,6 +36,8 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.example.article.navigation.ArticleNavKey
+import com.example.article.navigation.articleEntry
 import com.example.bookmark.navigation.bookmarkEntry
 import com.example.designsystem.component.navigation.ILNavigationSuiteScaffold
 import com.example.designsystem.component.navigation.ILTopAppbar
@@ -134,11 +136,15 @@ internal fun ILApp(
                         )
                     ),
             ) {
-                var shouldShowTopAppBar = true
+                var shouldShowTopAppBar = false
 
-                ILTopAppbar(
-                    titleRes = TOP_LEVEL_NAV_ITEMS[currentNavKey.lastOrNull()]?.titleTextId ?: -1
-                )
+                if (TOP_LEVEL_NAV_ITEMS.get(currentNavKey.lastOrNull()) != null) {
+                    shouldShowTopAppBar = true
+                    ILTopAppbar(
+                        titleRes = TOP_LEVEL_NAV_ITEMS[currentNavKey.lastOrNull()]?.titleTextId ?: -1
+                    )
+
+                }
 
                 Box(
                     modifier = Modifier.consumeWindowInsets(
@@ -150,10 +156,21 @@ internal fun ILApp(
                     ),
                 ) {
                     val listDetailStrategy = rememberListDetailSceneStrategy<NavKey>()
+
                     val entryProvider = entryProvider {
-                        homeEntry()
-                        searchEntry()
-                        bookmarkEntry()
+                        homeEntry(
+                            onNavigateToDetail = { id -> currentNavKey.add(ArticleNavKey(id)) },
+                            onNavigateToSearch = { /* TODO */ }
+                        )
+                        searchEntry(
+                            onNavigateToDetail = { id -> currentNavKey.add(ArticleNavKey(id)) },
+                        )
+                        bookmarkEntry(
+                            onNavigateToDetail = { id -> currentNavKey.add(ArticleNavKey(id)) },
+                        )
+                        articleEntry(
+                            onNavigateUp = { currentNavKey.removeLastOrNull() }
+                        )
                     }
 
                     val decorators = listOf(
