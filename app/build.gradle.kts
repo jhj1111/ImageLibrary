@@ -57,6 +57,7 @@ dependencies {
     implementation(project(":feature:home"))
     implementation(project(":feature:bookmark"))
     implementation(project(":feature:search"))
+    implementation(project(":feature:article"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
