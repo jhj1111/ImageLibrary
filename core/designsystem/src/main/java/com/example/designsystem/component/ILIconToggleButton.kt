@@ -11,7 +11,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.designsystem.icons.ILIcons
 import com.example.designsystem.theme.ColorTransparent
 import com.example.designsystem.theme.ILTheme
-import com.example.designsystem.theme.alphaMico
+import com.example.designsystem.theme.alphaMedium
 
 /**
  * Image Library toggle button with icon and checked icon content slots. Wraps Material 3
@@ -45,7 +45,7 @@ fun ILIconToggleButton(
             checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             disabledContainerColor = if (checked) {
                 MaterialTheme.colorScheme.onBackground.copy(
-                    alpha = alphaMico,
+                    alpha = alphaMedium,
                 )
             } else {
                 ColorTransparent

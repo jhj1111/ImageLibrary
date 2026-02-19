@@ -31,6 +31,7 @@ fun DynamicAsyncImage(
     imageUrl: String,
     contentDescription: String?,
     aspectRatio: Float = 1f,
+    contentScale: ContentScale = ContentScale.Crop,
     placeholder: Painter = painterResource(R.drawable.placeholder),
 ) {
     val iconTint = LocalTintTheme.current.iconTint
@@ -61,7 +62,7 @@ fun DynamicAsyncImage(
                 .aspectRatio(aspectRatio.takeIf { it > 0 } ?: 1f),
             painter = if (isError.not() && !isLocalInspection) imageLoaer else placeholder,
             contentDescription = contentDescription,
-            contentScale = ContentScale.Crop,
+            contentScale = contentScale,
             colorFilter = if (iconTint != ColorUnspecified) ColorFilter.tint(iconTint) else null,
         )
     }

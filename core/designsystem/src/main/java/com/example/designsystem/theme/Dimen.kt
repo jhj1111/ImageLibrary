@@ -8,7 +8,7 @@ val paddingMicro = 4.dp
 val paddingSmall = 8.dp
 val paddingMedium = 12.dp
 val paddingLarge = 16.dp
-val paddingExtraLarge = 48.dp
+val paddingExtraLarge = 24.dp
 // elevation
 val elevationNone = 0.dp
 val elevationMicro = 2.dp

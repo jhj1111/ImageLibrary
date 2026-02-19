@@ -1,6 +1,7 @@
 package com.example.designsystem.icons
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
@@ -22,6 +23,7 @@ object ILIcons {
     val BookmarkBorder = Icons.Rounded.BookmarkBorder
 
     val Close = Icons.Rounded.Close
+    val Back = Icons.AutoMirrored.Filled.ArrowBack
     val Tag = Icons.Rounded.Tag
     val Info = Icons.Rounded.Info
 }
