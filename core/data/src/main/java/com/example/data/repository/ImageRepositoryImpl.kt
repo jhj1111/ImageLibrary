@@ -64,4 +64,10 @@ class ImageRepositoryImpl @Inject constructor(
                 PagingData.map { it.toDomainModel() }
             }
     }
+
+    override fun getImageArticle(id: String): Flow<ImageModel?> {
+        return database.imageDao().getImageById(id).map { entity ->
+            entity?.toDomainModel()
+        }
+    }
 }

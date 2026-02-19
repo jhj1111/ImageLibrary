@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.example.database.entity.ImageEntity
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ImageDao {
@@ -18,4 +19,7 @@ interface ImageDao {
 
     @Query("DELETE FROM images")
     suspend fun clearAll()
+
+    @Query("SELECT * FROM images WHERE id = :id")
+    fun getImageById(id: String): Flow<ImageEntity?>
 }
