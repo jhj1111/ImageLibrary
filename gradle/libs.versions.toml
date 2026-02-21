@@ -48,6 +48,11 @@ room = "2.8.4"
 paging = "3.4.1"
 # coil
 coil = "3.3.0"
+# datastore
+androidxDataStore = "1.2.0"
+protobufPlugin = "0.9.6"
+protobuf = "4.33.5"
+junitJunit = "4.13.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -112,6 +117,14 @@ paging-compose = { group = "androidx.paging", name = "paging-compose", version.r
 coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
 coil-network-okttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 androidx-compose-material3-adaptive-navigation-suite = { group = "androidx.compose.material3", name = "material3-adaptive-navigation-suite", version.ref = "material3AdaptiveNavigationSuite" }
+# AndroidX
+androidx-dataStore = { group = "androidx.datastore", name = "datastore", version.ref = "androidxDataStore" }
+androidx-dataStore-core = { group = "androidx.datastore", name = "datastore-core", version.ref = "androidxDataStore" }
+androidx-dataStore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "androidxDataStore" }
+# google protobuf
+protobuf-kotlin-lite = { group = "com.google.protobuf", name = "protobuf-kotlin-lite", version.ref = "protobuf" }
+protobuf-protoc = { group = "com.google.protobuf", name = "protoc", version.ref = "protobuf" }
+junit-junit = { group = "junit", name = "junit", version.ref = "junitJunit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -125,6 +138,8 @@ secrets-gradle-plugin = { id = "com.google.android.libraries.mapsplatform.secret
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 # hilt
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hiltVersion" }
+# protobuf
+protobuf = { id = "com.google.protobuf", version.ref = "protobufPlugin" }
 
 [bundles]
 compose = [ "androidx-activity-compose", "androidx-compose-runtime", "androidx-compose-ui", "androidx-compose-ui-graphics", "androidx-compose-material3"]
