@@ -19,6 +19,10 @@ class BookmarkRepositoryImpl @Inject constructor(
         }
     }
 
+    override fun getBookmarkedById(imageId: String): Flow<ImageModel?> {
+        return bookmarkDao.getBookmarkedById(imageId).map { it?.toDomainModel() }
+    }
+
     override suspend fun addBookmark(image: ImageModel) {
         val entity = BookmarkEntity(
             id = image.id,
