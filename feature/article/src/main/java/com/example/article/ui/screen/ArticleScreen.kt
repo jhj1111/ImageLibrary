@@ -1,6 +1,5 @@
 package com.example.article.ui.screen
 
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,6 +54,7 @@ import com.example.model.ImageModel
 fun ArticleScreen(
     viewModel: ArticleViewModel = hiltViewModel(),
     onNavigateUp: () -> Unit,
+    onShowSnackbar: suspend (String, String?) -> Boolean,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
@@ -63,8 +63,9 @@ fun ArticleScreen(
         viewModel.effect.collect { effect ->
             when (effect) {
                 ArticleSideEffect.NavigateBack -> onNavigateUp()
-                is ArticleSideEffect.ShowToast -> {
-                    Toast.makeText(context, effect.message, Toast.LENGTH_SHORT).show()
+                is ArticleSideEffect.ShowSnackbar -> {
+                    onShowSnackbar(effect.message, null)
+//                    Toast.makeText(context, effect.message, Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -97,16 +98,6 @@ internal fun ArticleScreen(
                 contentDescription = image.description,
                 contentScale = ContentScale.Fit,
             )
-
-//            AsyncImage(
-//                model = ImageRequest.Builder(LocalContext.current)
-//                    .data(image.imageUrl) // High Res Image
-//                    .crossfade(true)
-//                    .build(),
-//                contentDescription = image.description,
-//                contentScale = ContentScale.Fit,
-//                modifier = Modifier.fillMaxSize()
-//            )
 
             // 2. Top Bar (Transparent)
             MediumTopAppBar(

@@ -23,7 +23,6 @@ import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneSt
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
@@ -46,10 +45,7 @@ import com.example.home.navigation.homeEntry
 import com.example.imagelibrary.R
 import com.example.imagelibrary.navigation.TOP_LEVEL_NAV_ITEMS
 import com.example.search.navigation.searchEntry
-
-val LocalSnackbarHostState = compositionLocalOf<SnackbarHostState> {
-    error("No SnackbarHostState provided")
-}
+import com.example.ui.LocalSnackbarHostState
 
 @Composable
 fun ILApp(

@@ -1,34 +1,42 @@
 package com.example.article.ui
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.example.article.model.ArticleIntent
 import com.example.article.model.ArticleSideEffect
 import com.example.article.model.ArticleUiState
 import com.example.common.base.BaseViewModel
+import com.example.common.result.Result
+import com.example.common.result.asResult
 import com.example.domain.repsitory.BookmarkRepository
-import com.example.domain.repsitory.ImageRepository
+import com.example.domain.repsitory.UserDataRepository
+import com.example.domain.usecase.GetImageByIdUseCase
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel(assistedFactory = ArticleViewModel.Factory::class)
 class ArticleViewModel @AssistedInject constructor(
-//    savedStateHandle: SavedStateHandle,
-    private val imageRepository: ImageRepository,
     private val bookmarkRepository: BookmarkRepository,
+    getImageByIdUseCase: GetImageByIdUseCase,
+    private val userDataRepository: UserDataRepository,
     @Assisted val imageId: String,
 ) : BaseViewModel<ArticleUiState, ArticleIntent, ArticleSideEffect>(ArticleUiState()) {
 
-    // Navigation Argument로 전달받은 imageId
-//    private val imageId: String = checkNotNull(savedStateHandle["imageId"])
-
     init {
-        fetchArticle()
+        viewModelScope.launch {
+            articleUiState(
+                uiState = uiState.value,
+                imageId = imageId,
+                getImageByIdUseCase = getImageByIdUseCase,
+                bookmarkRepository = bookmarkRepository,
+            )
+                .collect { setState { it } }
+        }
     }
 
     @AssistedFactory
@@ -38,31 +46,6 @@ class ArticleViewModel @AssistedInject constructor(
         ): ArticleViewModel
     }
 
-    private fun fetchArticle() {
-        viewModelScope.launch {
-            // 이미지 정보와 북마크 여부를 병렬로 구독하여 Combine
-            combine(
-                imageRepository.getImageArticle(imageId),
-                // BookmarkRepository에 isBookmarked(id) 함수가 있다고 가정 (아래 설명 참조)
-                // 만약 없다면 bookmarkRepository.getBookmarks().map { list -> list.any { it.id == imageId } } 로 대체 가능
-                bookmarkRepository.getBookmarks()
-            ) { image, bookmarks ->
-                val isBookmarked = bookmarks.any { it.id == imageId }
-
-                if (image != null) {
-                    ArticleUiState(
-                        isLoading = false,
-                        image = image,
-                        isBookmarked = isBookmarked
-                    )
-                } else {
-                    ArticleUiState(isLoading = false, error = "Image not found")
-                }
-            }.collect { newState ->
-                setState { newState }
-            }
-        }
-    }
 
     override fun handleIntent(intent: ArticleIntent) {
         when (intent) {
@@ -76,14 +59,57 @@ class ArticleViewModel @AssistedInject constructor(
         val image = currentState.image ?: return
 
         viewModelScope.launch {
+            userDataRepository.setImageResourceBookmarked(image.id, !currentState.isBookmarked)
+
             if (currentState.isBookmarked) {
                 bookmarkRepository.removeBookmark(image.id)
-                setEffect { ArticleSideEffect.ShowToast("Bookmark removed") }
+                setEffect { ArticleSideEffect.ShowSnackbar("Bookmark removed") }
             } else {
                 bookmarkRepository.addBookmark(image)
-                setEffect { ArticleSideEffect.ShowToast("Saved to collection") }
+                setEffect { ArticleSideEffect.ShowSnackbar("Saved to collection") }
             }
             // State update is handled automatically by the flow collection in init block
         }
     }
+}
+
+private fun articleUiState(
+    uiState: ArticleUiState,
+    imageId: String,
+    getImageByIdUseCase: GetImageByIdUseCase,
+    bookmarkRepository: BookmarkRepository,
+): Flow<ArticleUiState> {
+    return combine(
+        getImageByIdUseCase(imageId),
+        bookmarkRepository.getBookmarks(),
+        ::Pair,
+    )
+        .asResult()
+        .map { result ->
+            when (result) {
+                is Result.Success -> {
+                    val image = result.data.first
+                    val bookmarked = result.data.second.map { it.id }.toSet()
+
+                    uiState.copy(
+                        isLoading = false,
+                        image = image,
+                        isBookmarked = bookmarked.contains(image?.id ?: ""),
+                        error = null,
+                    )
+                }
+                is Result.Loading -> uiState.copy(
+                    image = null,
+                    isBookmarked = false,
+                    isLoading = true,
+                    error = null,
+                )
+                is Result.Error -> uiState.copy(
+                    isLoading = false,
+                    image = null,
+                    isBookmarked = false,
+                    error = result.exception.message,
+                )
+            }
+        }
 }
