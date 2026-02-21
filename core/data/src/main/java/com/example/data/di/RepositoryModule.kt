@@ -3,7 +3,9 @@ package com.example.data.di
 import com.example.data.repository.BookmarkRepositoryImpl
 import com.example.domain.repsitory.ImageRepository
 import com.example.data.repository.ImageRepositoryImpl
+import com.example.data.repository.UserDataRepositoryImpl
 import com.example.domain.repsitory.BookmarkRepository
+import com.example.domain.repsitory.UserDataRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -24,4 +26,10 @@ abstract class RepositoryModule {
     abstract fun bindBookmarkRepository(
         bookmarkRepositoryImpl: BookmarkRepositoryImpl
     ): BookmarkRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUserDataRepository(
+        userDataRepositoryImpl: UserDataRepositoryImpl
+    ): UserDataRepository
 }

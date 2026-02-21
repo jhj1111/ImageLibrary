@@ -1,0 +1,13 @@
+
+syntax = "proto3";
+
+//option java_package = "{pakcagename}.core.datastore";
+option java_package = "com.example.datastore.data";
+option java_multiple_files = true;
+
+message UserPreferences {
+  string user_key = 1;
+  string user_name = 2;
+  bool is_logged_in = 3;
+  map<string, bool> bookmarked_images_resource_ids = 4;
+}
