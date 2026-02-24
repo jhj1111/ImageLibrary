@@ -1,7 +1,7 @@
 package com.example.data.repository
 
 import com.example.datastore.ILPreferencesDataSource
-import com.example.domain.repsitory.UserDataRepository
+import com.example.domain.repository.UserDataRepository
 import com.example.model.UserData
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject

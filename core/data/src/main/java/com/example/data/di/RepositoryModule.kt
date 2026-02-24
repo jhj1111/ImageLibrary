@@ -1,11 +1,11 @@
 package com.example.data.di
 
 import com.example.data.repository.BookmarkRepositoryImpl
-import com.example.domain.repsitory.ImageRepository
+import com.example.domain.repository.ImageRepository
 import com.example.data.repository.ImageRepositoryImpl
 import com.example.data.repository.UserDataRepositoryImpl
-import com.example.domain.repsitory.BookmarkRepository
-import com.example.domain.repsitory.UserDataRepository
+import com.example.domain.repository.BookmarkRepository
+import com.example.domain.repository.UserDataRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

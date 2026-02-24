@@ -7,8 +7,8 @@ import com.example.article.model.ArticleUiState
 import com.example.common.base.BaseViewModel
 import com.example.common.result.Result
 import com.example.common.result.asResult
-import com.example.domain.repsitory.BookmarkRepository
-import com.example.domain.repsitory.UserDataRepository
+import com.example.domain.repository.BookmarkRepository
+import com.example.domain.repository.UserDataRepository
 import com.example.domain.usecase.GetImageByIdUseCase
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory

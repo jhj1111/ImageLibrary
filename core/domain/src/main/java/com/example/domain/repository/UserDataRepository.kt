@@ -1,4 +1,4 @@
-package com.example.domain.repsitory
+package com.example.domain.repository
 
 import com.example.model.UserData
 import kotlinx.coroutines.flow.Flow

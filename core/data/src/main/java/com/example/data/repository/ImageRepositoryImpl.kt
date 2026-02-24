@@ -10,7 +10,7 @@ import com.example.data.mapper.toDomainModel
 import com.example.data.paging.UnsplashRemoteMediator
 import com.example.database.AppDatabase
 import com.example.database.mapper.toDomainModel
-import com.example.domain.repsitory.ImageRepository
+import com.example.domain.repository.ImageRepository
 import com.example.model.ImageModel
 import com.example.network.api.UnsplashPhotoAPI
 import kotlinx.coroutines.flow.Flow

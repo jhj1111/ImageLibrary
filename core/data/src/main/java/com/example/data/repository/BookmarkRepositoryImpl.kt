@@ -3,7 +3,7 @@ package com.example.data.repository
 import com.example.database.dao.BookmarkDao
 import com.example.database.entity.BookmarkEntity
 import com.example.database.mapper.toDomainModel
-import com.example.domain.repsitory.BookmarkRepository
+import com.example.domain.repository.BookmarkRepository
 import com.example.model.ImageModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

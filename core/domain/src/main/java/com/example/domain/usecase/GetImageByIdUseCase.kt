@@ -1,7 +1,7 @@
 package com.example.domain.usecase
 
-import com.example.domain.repsitory.BookmarkRepository
-import com.example.domain.repsitory.ImageRepository
+import com.example.domain.repository.BookmarkRepository
+import com.example.domain.repository.ImageRepository
 import com.example.model.ImageModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
