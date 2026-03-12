@@ -1,19 +1,25 @@
 package com.example.data.repository
 
+import android.util.Log
 import androidx.paging.ExperimentalPagingApi
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
+import com.example.data.mapper.toDomainModel
 import com.example.data.paging.UnsplashRemoteMediator
 import com.example.database.AppDatabase
 import com.example.database.mapper.toDomainModel
-import com.example.domain.repsitory.ImageRepository
+import com.example.domain.repository.ImageRepository
 import com.example.model.ImageModel
 import com.example.network.api.UnsplashPhotoAPI
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
+
+const val IMAGE_REPOSITORY_TAG: String = "ImageRepositoryImpl"
 
 class ImageRepositoryImpl @Inject constructor(
     private val api: UnsplashPhotoAPI,
@@ -63,5 +69,19 @@ class ImageRepositoryImpl @Inject constructor(
             .map { PagingData ->
                 PagingData.map { it.toDomainModel() }
             }
+    }
+
+    override fun getImageById(id: String): Flow<ImageModel?> = flow {
+        val result = api.getPhotoById(id = id).toDomainModel()
+        emit(result)
+    }.catch {
+        Log.e(IMAGE_REPOSITORY_TAG, "getImageById: $it")
+    }
+
+
+    override fun getImageArticle(id: String): Flow<ImageModel?> {
+        return database.imageDao().getImageById(id).map { entity ->
+            entity?.toDomainModel()
+        }
     }
 }

@@ -52,17 +52,26 @@ kotlin {
 
 dependencies {
     implementation(project(":core:designsystem"))
+    implementation(project(":core:ui"))
     implementation(project(":core:common"))
     implementation(project(":core:data"))
     implementation(project(":feature:home"))
     implementation(project(":feature:bookmark"))
     implementation(project(":feature:search"))
+    implementation(project(":feature:article"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.bundles.compose)
     implementation(libs.androidx.compose.ui.tooling.preview)
+    // material3
+    implementation(libs.androidx.compose.material.icons.extended)
+    // navigation
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.compose.material3.adaptive.navigation3)
+    implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
+    implementation(libs.androidx.lifecycle.viewModel.navigation3)
     // hilt
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.core)
